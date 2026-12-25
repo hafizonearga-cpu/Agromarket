@@ -1,0 +1,10 @@
+{
+    "$schema": "https://railway.com/railway.schema.json",
+    "build": {
+        "buildCommand": "composer install --no-dev --no-interaction --optimize-autoloader && npm install --no-audit --no-fund && npm run build"
+    },
+    "deploy": {
+        "healthcheckPath": "/up",
+        "startCommand": "sh start-container.sh"
+    }
+}

@@ -41,6 +41,6 @@ Pada PowerShell, `copy` dapat diganti dengan `Copy-Item .env.example .env`.
 6. Tambahkan dua Railway Volume pada layanan aplikasi: `/app/public/uploads` untuk gambar produk/kategori, dan `/app/storage/app/private` untuk bukti transfer privat. Direktori yang diperlukan dibuat saat aplikasi mulai. Jangan salin bukti transfer ke direktori publik.
 7. Generate domain publik di pengaturan **Networking** layanan aplikasi. Masukkan domain tersebut ke `APP_URL`, lalu deploy ulang.
 
-Railpack mendeteksi Laravel, membangun aset dari `package.json`, dan menjalankan `start-container.sh`. Script tersebut menjalankan migrasi (`php artisan migrate --force`) lalu menyalakan server Laravel.
+`railway.json` menentukan build Composer/Vite dan health check `/up`. Saat container mulai, `start-container.sh` membuat direktori upload, menjalankan migrasi (`php artisan migrate --force`) kecuali `RAILPACK_SKIP_MIGRATIONS=true`, membuat storage link, lalu menjalankan server Laravel pada port Railway.
 
 Jangan commit `.env`, database lokal, dump SQL, atau isi `public/uploads`. `.env` berisi konfigurasi rahasia; file upload dapat berisi bukti pembayaran. File upload lokal tidak ikut dipindahkan ke Railway. Bukti transfer baru disimpan privat dan hanya dapat dilihat oleh pembeli, petani terkait, atau admin yang login. Jika dump merujuk bukti lama, salin file terkait secara terpisah ke folder `payments` pada volume privat. Jangan jalankan `php artisan db:seed` pada produksi: seeder demo membuat akun dengan password bawaan `password`.
